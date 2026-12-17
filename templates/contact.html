@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Contact System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Smart Contact System</h1>
+        <p>We would love to hear from you!</p>
+    </header>
+
+    <div class="container">
+
+        <section class="form-section">
+            <h2>Contact Us</h2>
+            <p class="subtitle">Fill out the form below to contact us.</p>
+
+            {% if success %}
+                <div class="success">
+                    Your message has been submitted successfully!
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/">
+
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+
+                <label>Phone Number</label>
+                <input type="tel" name="phone" placeholder="Enter your phone number" required>
+
+                <label>Subject</label>
+                <input type="text" name="subject" placeholder="Enter subject" required>
+
+                <label>Message</label>
+                <textarea name="message" rows="5" placeholder="Write your message..." required></textarea>
+
+                <button type="submit">Submit Message</button>
+
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2>Submitted Contacts</h2>
+            <p class="subtitle">All submitted user information</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for contact in contacts %}
+                        <tr>
+                            <td>{{ contact.id }}</td>
+                            <td>{{ contact.name }}</td>
+                            <td>{{ contact.email }}</td>
+                            <td>{{ contact.phone }}</td>
+                            <td>{{ contact.subject }}</td>
+                            <td>{{ contact.message }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6">No contacts submitted yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Smart Contact System | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
